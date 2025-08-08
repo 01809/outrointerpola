@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="slider.js"></script>
+    <script src="carrossel.js"></script>
+    <title>Document</title>
+<style>
+
+    body{
+         background-image: linear-gradient(to left, rgba(104, 102, 102, 0.5),rgba(241, 241, 241, 0.836),rgb(216, 212, 212)) ;
+        justify-content: center;
+        display: flex;
+      
+    }
+    #image1{
+        
+        height: 390px;
+        width: 100%;
+       
+        z-index: 2;
+       
+    }
+   
+
+    .item img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    
+   
+
+
+    #image3{
+        max-width: 10vw;
+    }
+
+    .carrossel{
+        background-color: white;
+       
+        margin-top: 10%;
+        perspective: 800px;
+        position: relative;
+        width: 125%;
+        height: 370px;
+     border: 1px solid gray;
+        overflow: hidden;
+        border-bottom-left-radius: 30%;
+        border-bottom-right-radius: 30%;
+        border-top-left-radius: 10px;
+        box-shadow: 10px 10px 80px;
+
+        
+    }
+
+    .container-image{
+        transition: transform 1s ease;
+    }
+
+    .item{
+        position: relative;
+        box-sizing: border-box;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    button{
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   background-color: rgba(0,0,0,0.0);
+   color: rgb(180, 179, 179);
+   margin-left: 20px;
+   border: none;
+   cursor: pointer;
+   font-size: 14px;
+   filter: blur(1px);
+   background-color: gray;
+   padding: 3px 3px 4px;
+
+    }
+
+    button.prev{
+        left: 10px;
+    }
+
+    button.next{
+        right: 20px;
+    }
+
+    @media screen and (max-width: 768px){
+        .item{
+            font-size: 20px;
+        }
+        .carrossel{
+            height: 290px;
+            padding: 0;
+            margin: 0;
+            margin-top: -90px;
+            margin-left: -18px;
+            margin-right: -45px;
+        }
+
+
+    }
+
+    @media screen and (600px){
+        .carrossel{
+           height: 20px;
+        }
+    }
+  
+  .card{
+    height: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.438);
+    width: 90px;
+    background-color: rgba(255, 255, 255, 0.733);
+    position: absolute;
+    margin-top: 55%;
+    margin-left: -80%
+  }
+
+
+</style>
+    
+</head>
+<body>
+
+    <div class="carrossel">
+
+   <div class="container-image"  >
+ 
+    <div class="item" id="image1" ><img src="Captura de tela 2025-08-08 095013 - Copia.png" alt=""></div>
+
+    <div class="item" id="image2" ><img src="Captura de tela 2025-08-08 095047 - Copia.png" alt=""></div>
+
+    <div class="item" id="image3"><img src="Captura de tela 2025-08-08 095916.png" alt="">
+    
+    </div>
+
+    </div>
+
+      <button class="prev" onclick="moverPara(1)" >&#10094;</button>
+
+      <button class="next" onclick="moverPara(-1)" >&#10095;</button>
+
+    </div>
+ 
+
+  <aside class="card"></aside>
+
+    
+    <script>
+
+        let indexAtual= 0;
+
+        function moverPara(i){
+         
+            const itens = document.querySelectorAll('.item');
+
+            const totalSlides= itens.lenght();
+
+            indexAtual += i
+
+        }
+
+        
+
+
+
+
+         let counter = 1;
+  
+
+  function showSlide(n) {
+   var slide= document.getElementsByClassName('item')
+
+    for(i=0;i<slide.lenght; i++){
+
+        slide[i].style.display= "none"
+
+    }
+    slide[n-1].style.display = "block"
+    counter = n;
+  }
+
+  function nextSlide() {
+    counter++;
+    if (counter > totalSlides) counter = 1;
+    showSlide(counter);
+  }
+
+  let slideInterval = setInterval(nextSlide, 1000);
+
+  function rolagem (){
+  const radios = document.getElementById("image2")
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 1000);
+    })
+    });
+};
+
+
+
+    </script>
+</body>
+</html>
